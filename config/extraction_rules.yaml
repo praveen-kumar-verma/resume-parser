@@ -1,0 +1,21 @@
+# Extraction configuration (all fields optional)
+
+include_confidence: true
+section_classification_threshold: 0.35
+skill_fuzzy_dedup_threshold: 88
+
+# Extend built-in section header detection
+extra_section_keywords:
+  skills:
+    - competencies
+    - tools
+
+# Seed terms for semantic skill validation
+skill_seed_terms:
+  - python
+  - java
+  - aws
+  - docker
+  - machine learning
+  - sql
+  - react

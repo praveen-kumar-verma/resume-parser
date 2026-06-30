@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Parser</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Resume Parser</h1>
+      <p>Upload a resume (PDF, DOCX, DOC, or TXT) and download structured JSON.</p>
+    </header>
+
+    <section class="card upload-card">
+      <form id="upload-form">
+        <label class="dropzone" id="dropzone" for="file-input">
+          <input id="file-input" type="file" accept=".pdf,.docx,.doc,.txt" hidden />
+          <div class="dropzone-content">
+            <div class="dropzone-icon" aria-hidden="true">↑</div>
+            <p class="dropzone-title">Drag & drop your resume here</p>
+            <p class="dropzone-subtitle">or click to browse</p>
+            <p class="dropzone-hint">Supported: PDF, DOCX, DOC, TXT</p>
+          </div>
+        </label>
+
+        <div id="file-info" class="file-info hidden">
+          <span id="file-name"></span>
+          <button type="button" id="clear-file" class="text-button">Remove</button>
+        </div>
+
+        <button type="submit" id="parse-button" class="primary-button" disabled>
+          Parse Resume
+        </button>
+      </form>
+    </section>
+
+    <section id="status-panel" class="card status-panel hidden" aria-live="polite">
+      <div id="status-message" class="status-message"></div>
+    </section>
+
+    <section id="result-panel" class="card result-panel hidden">
+      <div class="result-header">
+        <h2>Parsed JSON</h2>
+        <button type="button" id="download-button" class="secondary-button">Download JSON</button>
+      </div>
+      <pre id="json-preview" class="json-preview"></pre>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
